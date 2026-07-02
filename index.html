@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI导航站 - 发现最好用的AI工具</title>
+    <meta name="description" content="2026年最全的AI工具导航站，收录AI绘画、AI写作、AI视频、AI办公、AI编程等数百款优质AI工具，帮你提升效率、开启AI副业之路。">
+    <meta name="keywords" content="AI工具,AI导航,人工智能,ChatGPT,Midjourney,AI绘画,AI写作,AI视频,AI办公">
+    <!-- Open Graph -->
+    <meta property="og:title" content="AI导航站 - 发现最好用的AI工具">
+    <meta property="og:description" content="收录全网最全AI工具，助你提升效率、开启副业">
+    <meta property="og:type" content="website">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">
+                <span class="logo-icon">⚡</span>
+                <span class="logo-text">AI导航站</span>
+            </a>
+            <nav class="nav">
+                <a href="#home">首页</a>
+                <a href="#tools">工具分类</a>
+                <a href="#hot">热门推荐</a>
+                <a href="#about">关于</a>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-submit" onclick="scrollToSubmit()">提交工具</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>发现最好的<span class="gradient-text">AI工具</span></h1>
+            <p>收录全网优质AI工具，助你提升效率、开启副业之路</p>
+            <div class="stats">
+                <div class="stat-item">
+                    <span class="stat-number">200+</span>
+                    <span class="stat-label">收录工具</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">15+</span>
+                    <span class="stat-label">分类</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">每日</span>
+                    <span class="stat-label">持续更新</span>
+                </div>
+            </div>
+        </div>
+    </hero>
+
+    <!-- Main Content -->
+    <main class="container" id="tools">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="搜索AI工具..." oninput="filterTools()">
+                <span class="search-icon">🔍</span>
+            </div>
+            <div class="category-list">
+                <h3>工具分类</h3>
+                <button class="category-btn active" data-category="all" onclick="selectCategory('all', this)">全部工具</button>
+                <button class="category-btn" data-category="text" onclick="selectCategory('text', this)">AI写作 ✍️</button>
+                <button class="category-btn" data-category="image" onclick="selectCategory('image', this)">AI绘画 🎨</button>
+                <button class="category-btn" data-category="video" onclick="selectCategory('video', this)">AI视频 🎬</button>
+                <button class="category-btn" data-category="office" onclick="selectCategory('office', this)">AI办公 📊</button>
+                <button class="category-btn" data-category="code" onclick="selectCategory('code', this)">AI编程 💻</button>
+                <button class="category-btn" data-category="voice" onclick="selectCategory('voice', this)">AI语音 🎙️</button>
+                <button class="category-btn" data-category="agent" onclick="selectCategory('agent', this)">AI智能体 🤖</button>
+                <button class="category-btn" data-category="chat" onclick="selectCategory('chat', this)">AI聊天 💬</button>
+                <button class="category-btn" data-category="design" onclick="selectCategory('design', this)">AI设计 🖼️</button>
+                <button class="category-btn" data-category="data" onclick="selectCategory('data', this)">AI数据 📈</button>
+                <button class="category-btn" data-category="education" onclick="selectCategory('education', this)">AI教育 📚</button>
+                <button class="category-btn" data-category="free" onclick="selectCategory('free', this)">免费工具 🆓</button>
+            </div>
+            <!-- Ad Space -->
+            <div class="sidebar-ad">
+                <p class="ad-label">广告位招租</p>
+                <div class="ad-placeholder">
+                    <p>📢 您的品牌</p>
+                    <p>联系入驻</p>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Tool Cards -->
+        <section class="content" id="hot">
+            <div class="section-header">
+                <h2 id="sectionTitle">全部工具</h2>
+            </div>
+            <div class="tool-grid" id="toolGrid"></div>
+            <div class="no-results" id="noResults" style="display:none;">
+                <p>😕 没有找到相关工具</p>
+                <p>换个关键词试试？</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- Stats Banner -->
+    <section class="stats-banner">
+        <div class="container">
+            <div class="banner-card">
+                <h3>🚀 2026年，AI工具正在改变赚钱方式</h3>
+                <p>每天花10分钟了解一个新工具，3个月后你会感谢现在的自己</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Ad Banner -->
+    <section class="ad-banner container">
+        <div class="ad-slot">
+            <span class="ad-label">广告位</span>
+            <p>此处放置Google AdSense / 百度联盟广告代码</p>
+        </div>
+    </section>
+
+    <!-- Submit Tool -->
+    <section class="submit-section" id="submit">
+        <div class="container">
+            <h2>提交工具</h2>
+            <p>发现了好用的AI工具？提交给我们，审核通过后即可收录</p>
+            <form id="submitForm" onsubmit="handleSubmit(event)">
+                <div class="form-row">
+                    <input type="text" id="toolName" placeholder="工具名称" required>
+                    <input type="url" id="toolUrl" placeholder="工具链接" required>
+                </div>
+                <div class="form-row">
+                    <input type="text" id="toolDesc" placeholder="一句话介绍这个工具" required>
+                    <select id="toolCategory" required>
+                        <option value="">选择分类</option>
+                        <option value="text">AI写作</option>
+                        <option value="image">AI绘画</option>
+                        <option value="video">AI视频</option>
+                        <option value="office">AI办公</option>
+                        <option value="code">AI编程</option>
+                        <option value="voice">AI语音</option>
+                        <option value="agent">AI智能体</option>
+                        <option value="chat">AI聊天</option>
+                        <option value="design">AI设计</option>
+                        <option value="data">AI数据</option>
+                        <option value="education">AI教育</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-submit">提交审核</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <h2>关于AI导航站</h2>
+            <p>一个专注收录AI工具的导航平台。我们帮助用户发现最好用的AI工具，提升工作效率，开启副业之路。</p>
+            <p>所有工具信息均来自公开资料，我们仅做整理和推荐。如涉及侵权，请联系我们处理。</p>
+            <p class="about-contact">合作/投稿/广告：敬请期待</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-left">
+                <p>© 2026 AI导航站 | 发现最好的AI工具</p>
+            </div>
+            <div class="footer-right">
+                <a href="#about">关于我们</a>
+                <a href="#submit">提交工具</a>
+                <a href="#">友链交换</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="back-to-top" onclick="scrollToTop()" title="回到顶部">↑</button>
+
+    <script src="app.js"></script>
+</body>
+</html>
